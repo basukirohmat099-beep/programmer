@@ -1,0 +1,166 @@
+/* ===== SECTION LEAD ===== */
+.section-lead {
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto 3.5rem;
+  font-size: 1.05rem;
+}
+
+/* ===== FLOW (CARA KERJA) ===== */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  text-align: left;
+  margin-bottom: 4rem;
+}
+.flow-step {
+  position: relative;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1rem;
+  padding: 1.6rem;
+  transition: border-color 0.4s, transform 0.4s;
+}
+.flow-step:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.flow-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  letter-spacing: 0.15em;
+}
+.flow-step h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0.6rem;
+}
+.flow-step p { color: var(--muted); font-size: 0.92rem; }
+
+/* Garis penghubung antar step (desktop) */
+.flow-step::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -0.7rem;
+  width: 0.7rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-2), transparent);
+  display: none;
+}
+@media (min-width: 900px) {
+  .flow-step:not(:last-child)::after { display: block; }
+}
+
+/* ===== ANALOGI ===== */
+.analogy {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  text-align: left;
+  background: rgba(124,92,255,0.06);
+  border: 1px solid rgba(124,92,255,0.2);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.analogy-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+}
+.analogy-icon svg { width: 100%; height: 100%; }
+.analogy h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+.analogy p { color: var(--muted); font-size: 0.95rem; }
+.analogy strong { color: var(--accent-2); }
+@media (max-width: 600px) {
+  .analogy { flex-direction: column; text-align: center; }
+}
+
+/* ===== CONCEPT GRID ===== */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  text-align: left;
+  margin-bottom: 4rem;
+}
+.concept-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1.2rem;
+  padding: 1.8rem;
+  transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.concept-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 20px 40px rgba(124,92,255,0.15);
+}
+.concept-card h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+.concept-card p { color: var(--muted); font-size: 0.92rem; }
+.concept-card code {
+  background: rgba(34,211,238,0.1);
+  color: var(--accent-2);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+  font-family: 'Space Grotesk', monospace;
+}
+
+/* ===== CODE DEMO ===== */
+.code-demo {
+  background: #07070c;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem 1rem;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.code-header .dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+.code-header .dot:nth-child(1) { background: #ff5f57; }
+.code-header .dot:nth-child(2) { background: #febc2e; }
+.code-header .dot:nth-child(3) { background: #28c840; }
+.code-name {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: 'Space Grotesk', monospace;
+}
+.code-demo pre {
+  padding: 1.4rem;
+  overflow-x: auto;
+  font-family: 'Space Grotesk', ui-monospace, monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #c9d1e0;
+}
+.tok-c { color: #6b7280; font-style: italic; }
+.tok-k { color: #c084fc; }
+.tok-f { color: #22d3ee; }
+.tok-n { color: #fbbf24; }
